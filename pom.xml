@@ -4,10 +4,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ec.edu.ucuenca</groupId>
-	<artifactId>arquetipo</artifactId>
+	<artifactId>ucuenca-comunicacion-movil</artifactId>
 	<version>${VERSION}</version>
-	<name>arquetipo</name>
-	<description>arquetipo backend</description>
+	<name>ucuenca-comunicacion-movil</name>
+	<description>ucuenca-comunicacion-movil</description>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -133,14 +133,25 @@
 			<artifactId>ucuenca-token-util</artifactId>
 			<version>1.0.2</version>
 		</dependency>
+		<dependency>
+			<groupId>jakarta.persistence</groupId>
+			<artifactId>jakarta.persistence-api</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.data</groupId>
+			<artifactId>spring-data-commons</artifactId>
+			<version>2.7.0</version>
+		</dependency>
 
+		<!--
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>arquetipo-modelado</artifactId>
 			<version>${VERSION_ARQUETIPO}</version>
 			<optional>true</optional>
 		</dependency>
-
+		-->
 	</dependencies>
 
 	<dependencyManagement>
