@@ -1,6 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.in.mappers;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.Person;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.in.Models.DTO.PersonDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

@@ -1,6 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.in.controllers;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.Person;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;

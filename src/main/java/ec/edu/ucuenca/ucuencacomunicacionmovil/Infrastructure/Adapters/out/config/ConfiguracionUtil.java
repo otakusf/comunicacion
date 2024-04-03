@@ -1,0 +1,33 @@
+package ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.config;
+
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.config.GlobalPropiedades;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Properties;
+
+public class ConfiguracionUtil {
+    private static GlobalPropiedades globalProperties = new GlobalPropiedades();
+    public static final String VAR_IP_UCUENCAID;
+
+    private static Properties propertiesConfiguracion = new Properties();
+
+    static {
+        try {
+           if (Files.exists(Paths.get(globalProperties.URL_PROPIEDADES))){
+               System.out.println("============ propiedades de comunicacion recuperdas del Servidor ============");
+               propertiesConfiguracion.load(new FileInputStream(globalProperties.URL_PROPIEDADES));
+           }else {
+               System.out.println("============ propiedades de comunicacion recuperdas del M.S. ============");
+               String filename = "comunicacionSGAGeneric.properties";
+               propertiesConfiguracion.load(ConfiguracionUtil.class.getClassLoader().getResourceAsStream(filename));
+           }
+            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("VAR_IP_UCUENCAID");
+        } catch (IOException e) {
+            throw new RuntimeException("Error al leer el archivo Configuracion Propiedades Comunicacion. " + globalProperties.URL_PROPIEDADES);
+        }
+
+    }
+}

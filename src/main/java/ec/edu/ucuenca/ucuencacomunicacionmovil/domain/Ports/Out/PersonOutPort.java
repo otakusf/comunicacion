@@ -1,6 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.Out;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.Person;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 
 public interface PersonOutPort {
 

@@ -1,0 +1,19 @@
+package ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.enums;
+
+import lombok.Getter;
+
+@Getter
+public enum NombreServiciosEnum {
+    MS_UNIDAD_OFERTA("M1", "MICRO SERVICIO DE OFERTA"),
+    MS_UCUENCAID("M2", "MICRO SERVICIO DE UCuencaID");
+
+    private String code;
+    private String description;
+
+    NombreServiciosEnum(String code, String description){
+        this.code = code;
+        this.description = description;
+    }
+
+
+}

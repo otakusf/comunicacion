@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

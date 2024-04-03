@@ -1,6 +1,6 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.usecase;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.Person;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
 
 public class PersonUseCase implements PersonInPort {
