@@ -24,7 +24,7 @@ public class ConfiguracionUtil {
                String filename = "comunicacionSGAGeneric.properties";
                propertiesConfiguracion.load(ConfiguracionUtil.class.getClassLoader().getResourceAsStream(filename));
            }
-            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("VAR_IP_UCUENCAID");
+            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");
         } catch (IOException e) {
             throw new RuntimeException("Error al leer el archivo Configuracion Propiedades Comunicacion. " + globalProperties.URL_PROPIEDADES);
         }
