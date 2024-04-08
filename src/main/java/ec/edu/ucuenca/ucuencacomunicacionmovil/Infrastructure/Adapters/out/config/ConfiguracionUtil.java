@@ -15,13 +15,14 @@ public class ConfiguracionUtil {
     private static Properties propertiesConfiguracion = new Properties();
 
     static {
+        System.out.println("Llamando a ConfiguracionUtil");
         try {
            if (Files.exists(Paths.get(globalProperties.URL_PROPIEDADES))){
                System.out.println("============ propiedades de comunicacion recuperdas del Servidor ============");
                propertiesConfiguracion.load(new FileInputStream(globalProperties.URL_PROPIEDADES));
            }else {
                System.out.println("============ propiedades de comunicacion recuperdas del M.S. ============");
-               String filename = "comunicacionSGAGeneric.properties";
+               String filename = "comunicacionMovilGeneric.properties";
                propertiesConfiguracion.load(ConfiguracionUtil.class.getClassLoader().getResourceAsStream(filename));
            }
             VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");

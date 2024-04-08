@@ -52,6 +52,7 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
 
     public ApiResponse llamarServicioGetSinToken (String servicioRest, String codigoNombreServiciosEnum) throws UCuencaException {
         String url = creaUrlComunicacion(servicioRest, codigoNombreServiciosEnum);
+        //String url =  "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
         try {
             RestTemplate restTemplate = new RestTemplate();
             restTemplate.getMessageConverters().add(new GsonHttpMessageConverter());
@@ -79,7 +80,11 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
         // Implementa la lógica para crear la URL basada en los parámetros.
         String url = "";
         if(codigoNombreServiciosEnum.equals(NombreServiciosEnum.MS_UCUENCAID.getCode())){
-            url = ConfiguracionUtil.VAR_IP_UCUENCAID + servicioRest;}
+            //String urlUcuencaId = ConfiguracionUtil.VAR_IP_UCUENCAID;
+            url = ConfiguracionUtil.VAR_IP_UCUENCAID + servicioRest;
+            //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
+        }
+        //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
         return url;
     }
 
