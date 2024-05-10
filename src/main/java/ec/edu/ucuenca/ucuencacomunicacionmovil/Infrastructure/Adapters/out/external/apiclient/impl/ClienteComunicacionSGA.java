@@ -45,7 +45,7 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
         } catch (Exception e) {
             System.out.println("Requested URL: " + url);
             // Asumiendo que logger ya está definido e inicializado
-            logger.error("ERROR in llamarServicioGET: " + e.getMessage(), e);
+//            logger.error("ERROR in llamarServicioGET: " + e.getMessage(), e);
             throw new UCuencaException("ERROR in llamarServicioGET: " + e.getMessage(), e);
         }
     }
@@ -70,7 +70,7 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
         } catch (Exception e) {
             System.out.println("Requested URL: " + url);
             // Asumiendo que logger ya está definido e inicializado
-            logger.error("ERROR in llamarServicioGET: " + e.getMessage(), e);
+//            logger.error("ERROR in llamarServicioGET: " + e.getMessage(), e);
             throw new UCuencaException("ERROR in llamarServicioGET: " + e.getMessage(), e);
         }
     }
