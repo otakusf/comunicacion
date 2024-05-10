@@ -33,6 +33,7 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
+				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -40,6 +41,7 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-test-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
+				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -47,6 +49,7 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-preprod-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
+				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -54,6 +57,7 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
+				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -61,6 +65,7 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-RELEASE</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
+				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 	</profiles>
@@ -70,6 +75,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>ec.edu.ucuenca</groupId>
+			<artifactId>ms_app_ucuenca_modelo</artifactId>
+			<version>${VERSION_APP_UCUENCA_MODELO}</version>
 		</dependency>
 
 		<dependency>

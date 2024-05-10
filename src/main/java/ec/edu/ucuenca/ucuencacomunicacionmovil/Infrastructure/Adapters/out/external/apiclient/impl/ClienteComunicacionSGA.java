@@ -84,6 +84,7 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
             url = ConfiguracionUtil.VAR_IP_UCUENCAID + servicioRest;
             //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
         }
+
         //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
         return url;
     }
