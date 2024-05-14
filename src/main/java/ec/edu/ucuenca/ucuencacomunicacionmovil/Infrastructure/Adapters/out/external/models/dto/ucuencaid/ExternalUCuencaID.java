@@ -23,3 +23,5 @@ public class ExternalUCuencaID {
         return "UCuencaID { estudiante=" + this.estudiante + ", codigo=" + this.codigo + ", identificacion=" + this.identificacion + ", fechaEmision=" + this.fechaEmision + ", fechaCaducidad=" + this.fechaCaducidad + ", vigente=" + this.vigente + ", firma=" + this.firma + " }";
     }
 }
+
+

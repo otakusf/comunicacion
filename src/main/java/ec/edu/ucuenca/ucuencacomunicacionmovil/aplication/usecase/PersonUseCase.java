@@ -2,16 +2,17 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
 
 import com.google.gson.JsonArray;
 import ec.edu.ucuenca.ms_app_ucuenca.dto.GasTokenUsuario;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.impl.PersonServiceImpl;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
 
 public class PersonUseCase implements PersonInPort {
 
-    private final PersonServiceImpl personService;
+    private final PersonService personService;
 
     public PersonUseCase() {
-        this.personService = new PersonServiceImpl();
+        this.personService = PersonServiceFactory.createService();
     }
 
     @Override
@@ -29,8 +30,8 @@ public class PersonUseCase implements PersonInPort {
     }
 
     @Override
-    public int getIdPersona(String gasTokenUsuario) throws Exception {
-        return personService.getIdPersona(gasTokenUsuario);
+    public int getIdPersona(String identificacion) throws Exception {
+        return personService.getIdPersona(identificacion);
     }
 
 

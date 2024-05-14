@@ -4,10 +4,12 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.exter
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.mappers.ucuencaid.UCuencaIDMapper;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.models.dto.ucuencaid.ExternalUCuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.UCuencaID;
+import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Component
 public class UCuencaIDMapperImpl extends GenericUCuencaIDMapper<UCuencaID> implements UCuencaIDMapper {
 
     static final Map<String, String> UCuencaIDMappings = new HashMap<>();

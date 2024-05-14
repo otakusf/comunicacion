@@ -33,7 +33,7 @@ public class UCuencaServiceTest {
     public void setUp() {
         client = mock(OkHttpClient.class);
         mapper = new UCuencaIDMapperImpl();
-        service = new UCuencaIDServiceImpl(mapper,"");
+       // service = new UCuencaIDServiceImpl();
     }
 
     @Test

@@ -28,6 +28,7 @@ public class ConfiguracionUtil {
            }
            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");
            VAR_IP_MS_PERSONAS = propertiesConfiguracion.getProperty("ipMSPersona");
+
         } catch (IOException e) {
             throw new RuntimeException("Error al leer el archivo Configuracion Propiedades Comunicacion. " + globalProperties.URL_PROPIEDADES);
         }
