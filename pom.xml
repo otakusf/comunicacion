@@ -34,6 +34,7 @@
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+				<VERSION_PERSONA_MODELO>1.9-SNAPSHOT</VERSION_PERSONA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -42,6 +43,7 @@
 				<VERSION_NUMBER>0.0.1-test-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+				<VERSION_PERSONA_MODELO>1.9-test-SNAPSHOT</VERSION_PERSONA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -50,6 +52,7 @@
 				<VERSION_NUMBER>0.0.1-preprod-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+				<VERSION_PERSONA_MODELO>1.9-preprod-SNAPSHOT</VERSION_PERSONA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -58,6 +61,7 @@
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+				<VERSION_PERSONA_MODELO>1.9-cap-SNAPSHOT</VERSION_PERSONA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -66,6 +70,7 @@
 				<VERSION_NUMBER>0.0.1-RELEASE</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+				<VERSION_PERSONA_MODELO>1.9-RELEASE</VERSION_PERSONA_MODELO>
 			</properties>
 		</profile>
 	</profiles>
@@ -175,6 +180,11 @@
             <artifactId>tomcat-embed-core</artifactId>
             <version>10.1.19</version>
         </dependency>
+		<dependency>
+			<groupId>ec.edu.ucuenca</groupId>
+			<artifactId>ms-sga-persona-modelado</artifactId>
+			<version>${VERSION_PERSONA_MODELO}</version>
+		</dependency>
 
         <!--
         <dependency>

@@ -6,15 +6,16 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import ec.edu.ucuenca.ms_app_ucuenca.dto.GasTokenUsuario;
+import ec.edu.ucuenca.ms_sga_persona.modelado.dto.EmpleadoUcuencaIDDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.apiclient.impl.ClienteComunicacionSGA;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.models.dto.ucuencaid.ExternalUCuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.ucuencaid.impl.UCuencaIDServiceImpl;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.ApiResponse;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.HttpClientService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.OkHttpClientConfig;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.enums.NombreServiciosEnum;
 import ec.edu.ucuenca.util.exception.UCuencaException;
-import ec.edu.ucuenca.util.rest.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import okhttp3.OkHttpClient;
 import org.slf4j.LoggerFactory;
@@ -22,8 +23,11 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import static ec.edu.ucuenca.util.dategson.BuildGson.logger;
@@ -72,5 +76,20 @@ public class PersonServiceImpl implements PersonService {
         return objeto.get("idPersona").getAsInt();
     }
 
-
+    @Override
+    public List<EmpleadoUcuencaIDDTO> getEmployeeToCreateUCuencaIDMasive() {
+        try {
+            String  response = httpClientService.performGetRequest("empleado/datosEmpleadoParaUcuencaIDMasivo", NombreServiciosEnum.MS_CONFIGURACION_PERSONAS.getCode());
+            Gson gson = new Gson();
+            ApiResponse<List<EmpleadoUcuencaIDDTO>> apiResponse = gson.fromJson(response, new TypeToken<ApiResponse<List<ExternalUCuencaID>>>(){}.getType());
+            logger.info("entraaa");
+            if (apiResponse != null && apiResponse.getObjeto() != null && !apiResponse.getObjeto().isEmpty()) {
+                return apiResponse.getObjeto();
+            }
+            return Collections.emptyList();
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Unable to obtain employee list.");
+            return Collections.emptyList();
+        }
+    }
 }

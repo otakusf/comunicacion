@@ -1,9 +1,12 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.person;
 
 import com.google.gson.JsonArray;
+import ec.edu.ucuenca.ms_sga_persona.modelado.dto.EmpleadoUcuencaIDDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
+
+import java.util.List;
 
 public class PersonUseCase implements PersonInPort {
 
@@ -32,6 +35,9 @@ public class PersonUseCase implements PersonInPort {
         return personService.getIdPersona(identificacion);
     }
 
-
+    @Override
+    public List<EmpleadoUcuencaIDDTO> getEmployeeToCreateUCuencaIDMasive() {
+        return personService.getEmployeeToCreateUCuencaIDMasive();
+    }
 
 }
