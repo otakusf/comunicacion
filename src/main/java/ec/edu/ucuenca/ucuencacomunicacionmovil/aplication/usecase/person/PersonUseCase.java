@@ -1,9 +1,7 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.person;
 
 import com.google.gson.JsonArray;
-import ec.edu.ucuenca.ms_app_ucuenca.dto.GasTokenUsuario;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.impl.PersonServiceImpl;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
 

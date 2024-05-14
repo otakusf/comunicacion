@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.person;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.impl.PersonServiceImpl;
