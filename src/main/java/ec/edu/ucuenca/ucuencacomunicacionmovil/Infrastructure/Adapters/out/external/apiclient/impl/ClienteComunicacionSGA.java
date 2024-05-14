@@ -81,8 +81,12 @@ public class ClienteComunicacionSGA implements ExternalServiceClient {
         String url = "";
         if(codigoNombreServiciosEnum.equals(NombreServiciosEnum.MS_UCUENCAID.getCode())){
             //String urlUcuencaId = ConfiguracionUtil.VAR_IP_UCUENCAID;
-            url = ConfiguracionUtil.VAR_IP_UCUENCAID + servicioRest;
-            //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
+            //url = ConfiguracionUtil.VAR_IP_UCUENCAID + servicioRest;
+            url = "https://cdspruebas.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;
+        }
+
+        if (codigoNombreServiciosEnum.equals(NombreServiciosEnum.MS_CONFIGURACION_PERSONAS.getCode())) {
+            url = ConfiguracionUtil.VAR_IP_MS_PERSONAS + servicioRest;
         }
 
         //url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/" + servicioRest;

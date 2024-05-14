@@ -11,6 +11,7 @@ import java.util.Properties;
 public class ConfiguracionUtil {
     private static GlobalPropiedades globalProperties = new GlobalPropiedades();
     public static final String VAR_IP_UCUENCAID;
+    public static final String VAR_IP_MS_PERSONAS;
 
     private static Properties propertiesConfiguracion = new Properties();
 
@@ -25,7 +26,8 @@ public class ConfiguracionUtil {
                String filename = "comunicacionMovilGeneric.properties";
                propertiesConfiguracion.load(ConfiguracionUtil.class.getClassLoader().getResourceAsStream(filename));
            }
-            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");
+           VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");
+           VAR_IP_MS_PERSONAS = propertiesConfiguracion.getProperty("ipMSPersona");
         } catch (IOException e) {
             throw new RuntimeException("Error al leer el archivo Configuracion Propiedades Comunicacion. " + globalProperties.URL_PROPIEDADES);
         }
