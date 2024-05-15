@@ -81,8 +81,9 @@ public class PersonServiceImpl implements PersonService {
         try {
             String  response = httpClientService.performGetRequest("empleado/datosEmpleadoParaUcuencaIDMasivo", NombreServiciosEnum.MS_CONFIGURACION_PERSONAS.getCode());
             Gson gson = new Gson();
-            ApiResponse<List<EmpleadoUcuencaIDDTO>> apiResponse = gson.fromJson(response, new TypeToken<ApiResponse<List<ExternalUCuencaID>>>(){}.getType());
+            ApiResponse<List<EmpleadoUcuencaIDDTO>> apiResponse = gson.fromJson(response, new TypeToken<ApiResponse<List<EmpleadoUcuencaIDDTO>>>(){}.getType());
             logger.info("entraaa");
+            logger.info(apiResponse.getObjeto().toString());
             if (apiResponse != null && apiResponse.getObjeto() != null && !apiResponse.getObjeto().isEmpty()) {
                 return apiResponse.getObjeto();
             }
