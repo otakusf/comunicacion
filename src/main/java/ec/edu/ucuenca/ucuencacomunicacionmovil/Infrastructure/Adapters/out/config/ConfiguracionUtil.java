@@ -12,6 +12,8 @@ public class ConfiguracionUtil {
     private static GlobalPropiedades globalProperties = new GlobalPropiedades();
     public static final String VAR_IP_UCUENCAID;
     public static final String VAR_IP_MS_PERSONAS;
+    public static final String VAR_IP_MS_ALUMNI;
+
 
     private static Properties propertiesConfiguracion = new Properties();
 
@@ -28,7 +30,7 @@ public class ConfiguracionUtil {
            }
            VAR_IP_UCUENCAID = propertiesConfiguracion.getProperty("ipMSUCuencaID");
            VAR_IP_MS_PERSONAS = propertiesConfiguracion.getProperty("ipMSPersona");
-
+           VAR_IP_MS_ALUMNI = propertiesConfiguracion.getProperty("ipMSAlumni");
         } catch (IOException e) {
             throw new RuntimeException("Error al leer el archivo Configuracion Propiedades Comunicacion. " + globalProperties.URL_PROPIEDADES);
         }
