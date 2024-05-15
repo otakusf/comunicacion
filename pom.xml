@@ -12,12 +12,15 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.2.1</version>
+		<version>3.2.5</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 
 
 	<properties>
+		<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
+		<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
+		<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<java.version>17</java.version>
@@ -136,7 +139,6 @@
 		<dependency>
 			<groupId>com.zaxxer</groupId>
 			<artifactId>HikariCP</artifactId>
-			<version>4.0.3</version>
 		</dependency>
 
 		<!--- dependencias locales Ucuenca-->
@@ -148,17 +150,14 @@
 		<dependency>
 			<groupId>jakarta.persistence</groupId>
 			<artifactId>jakarta.persistence-api</artifactId>
-			<version>3.0.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.data</groupId>
 			<artifactId>spring-data-commons</artifactId>
-			<version>2.7.0</version>
 		</dependency>
 		<dependency>
 			<groupId>com.squareup.okhttp3</groupId>
 			<artifactId>okhttp</artifactId>
-			<version>3.14.9</version>
 		</dependency>
         <dependency>
             <groupId>org.codehaus.jettison</groupId>
@@ -173,7 +172,6 @@
         <dependency>
             <groupId>org.apache.tomcat.embed</groupId>
             <artifactId>tomcat-embed-core</artifactId>
-            <version>10.1.19</version>
         </dependency>
 
         <!--

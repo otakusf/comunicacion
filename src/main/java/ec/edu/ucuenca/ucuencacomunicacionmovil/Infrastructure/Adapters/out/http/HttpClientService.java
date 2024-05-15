@@ -133,8 +133,9 @@ public class HttpClientService {
         }
 
 
-        if (codigoNombreServiciosEnum.equals(NombreServiciosEnum.MS_CONFIGURACION_PERSONAS.getCode())) {
-            url = ConfiguracionUtil.VAR_IP_MS_PERSONAS + servicioRest;
+        if (codigoNombreServiciosEnum.equals(NombreServiciosEnum.MS_ALUMNI.getCode())) {
+            url = ConfiguracionUtil.VAR_IP_MS_ALUMNI+ servicioRest;
+
         }
 
 
