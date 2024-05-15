@@ -1,15 +1,14 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.impl;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import ec.edu.ucuenca.ms_app_ucuenca.dto.GasTokenUsuario;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.apiclient.impl.ClienteComunicacionSGA;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.models.dto.ucuencaid.ExternalUCuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.ucuencaid.impl.UCuencaIDServiceImpl;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.CustomException;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.ErrorCode;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.HttpClientService;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.OkHttpClientConfig;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.enums.NombreServiciosEnum;
@@ -17,6 +16,7 @@ import ec.edu.ucuenca.util.exception.UCuencaException;
 import ec.edu.ucuenca.util.rest.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import okhttp3.OkHttpClient;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +24,6 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.logging.Logger;
 
 import static ec.edu.ucuenca.util.dategson.BuildGson.logger;
 
@@ -33,7 +32,7 @@ import static ec.edu.ucuenca.util.dategson.BuildGson.logger;
 public class PersonServiceImpl implements PersonService {
 
 
-    private static final java.util.logging.Logger logger = Logger.getLogger(UCuencaIDServiceImpl.class.getName());
+    private Logger logger = LoggerFactory.getLogger(this.getClass());
     private final HttpClientService httpClientService;
 
     public PersonServiceImpl(HttpClientService httpClientService) {
@@ -47,18 +46,17 @@ public class PersonServiceImpl implements PersonService {
 
     }
 
-    public int getIdPersona(String gasTokenUsuario) {
+    public int getIdPersona(String gasTokenUsuario) throws CustomException {
         final HttpClientService httpClientService = new HttpClientService(new OkHttpClientConfig().okHttpClient());
         Map<String, String> headers = new HashMap<>();
         headers.put("token", gasTokenUsuario);
 
         try {
             String response = httpClientService.performGetRequestWithHeaders("alumno/buscarPorIdentificacion/0107100265",NombreServiciosEnum.MS_CONFIGURACION_PERSONAS.getCode(), headers);
-            //logger.debug("<INFERNO DEBUG> idPersona response: " + response);
+            logger.debug("<INFERNO DEBUG> idPersona response: " + response);
             return parseIdPersona(response);
         } catch (Exception e) {
-            //logger.error("[idPersona] Imposible obtener ID de persona: " + gasTokenUsuario.toString() + ": " + e.toString());
-            throw new RuntimeException(e);
+            throw new CustomException(e.getMessage(), e, ErrorCode.NETWORK_ERROR);
         }
     }
 

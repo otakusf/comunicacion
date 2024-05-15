@@ -2,6 +2,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.person;
 
 import com.google.gson.JsonArray;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.person.PersonService;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.http.CustomException;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.Person;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.PersonInPort;
 
@@ -28,8 +29,12 @@ public class PersonUseCase implements PersonInPort {
     }
 
     @Override
-    public int getIdPersona(String identificacion) throws Exception {
-        return personService.getIdPersona(identificacion);
+    public int getIdPersona(String identificacion) throws CustomException {
+       try{
+           return personService.getIdPersona(identificacion);
+       } catch (CustomException e){
+           throw e;
+       }
     }
 
 
