@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.ucuencaid;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.mappers.ucuencaid.impl.UCuencaIDMapperImpl;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.ucuencaid.UCuencaIDService;

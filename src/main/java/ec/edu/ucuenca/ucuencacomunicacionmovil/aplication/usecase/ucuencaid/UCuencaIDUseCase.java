@@ -1,13 +1,10 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.ucuencaid;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.mappers.ucuencaid.impl.UCuencaIDMapperImpl;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.ucuencaid.UCuencaIDService;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.Infrastructure.Adapters.out.external.services.ucuencaid.impl.UCuencaIDServiceImpl;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.aplication.usecase.ucuencaid.UCuencaIDServiceFactory;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Models.Entities.ucuencaid.UCuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.domain.Ports.In.ucuencaid.UCuencaIDInPort;
 import ec.edu.ucuenca.util.exception.UCuencaException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
 
 /**
