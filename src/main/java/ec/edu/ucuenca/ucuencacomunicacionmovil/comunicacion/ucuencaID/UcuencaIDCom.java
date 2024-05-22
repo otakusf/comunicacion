@@ -1,15 +1,12 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeignClientConfig;
+import feign.RequestLine;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 
-@FeignClient(value = "ucuencaID", configuration = FeignClientConfig.class)
+//@FeignClient(value = "ucuencaID", url = "https://cdsdesarrollo.ucuenca.edu.ec/ms/ucuencaid/api/")
 public interface UcuencaIDCom {
-    @RequestMapping(method = RequestMethod.GET, value = "ucuencaid/buscar/porIdentificacion/{identificacion}")
+    @RequestLine("GET ucuencaid/buscar/porIdentificacion/{identificacion}")
     ApiRes obtenerUCuencaIDMasReciente(
             @PathVariable("identificacion") String identificacion,
             @RequestParam(value = "n", required = false) Integer n);
