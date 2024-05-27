@@ -115,13 +115,6 @@
 			<artifactId>spring-boot-devtools</artifactId>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-loadbalancer -->
-		<dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-loadbalancer</artifactId>
-			<version>4.1.2</version>
-		</dependency>
-
 		<!-- https://mvnrepository.com/artifact/io.github.openfeign/feign-jackson -->
 		<dependency>
 			<groupId>io.github.openfeign</groupId>
