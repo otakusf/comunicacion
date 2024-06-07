@@ -12,4 +12,7 @@ public interface GasCom {
 
     @GetMapping("usuario/ldapUid/{correo}")
     ApiRes identificacionPersona(@PathVariable("correo") String correo);
+
+    @GetMapping("menu/listarArbolPorIdRol/{idRol}")
+    ApiRes listarArbolPorIdRol(@PathVariable("idRol") String idRol);
 }
