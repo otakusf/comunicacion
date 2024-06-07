@@ -1,5 +1,4 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
-import ec.edu.ucuenca.util.rest.dto.ApiResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
