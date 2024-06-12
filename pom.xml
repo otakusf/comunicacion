@@ -199,7 +199,11 @@
             <groupId>org.apache.tomcat.embed</groupId>
             <artifactId>tomcat-embed-core</artifactId>
         </dependency>
-
+		<dependency>
+			<groupId>ec.edu.ucuenca</groupId>
+			<artifactId>ucuenca_generico_auditoria</artifactId>
+			<version>0.0.3-SNAPSHOT</version>
+		</dependency>
         <!--
         <dependency>
             <groupId>ec.edu.ucuenca</groupId>
