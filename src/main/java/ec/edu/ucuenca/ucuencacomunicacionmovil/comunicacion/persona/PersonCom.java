@@ -10,4 +10,8 @@ public interface PersonCom {
 
     @GetMapping("empleado/datosEmpleadoParaUcuencaIDMasivo")
     ApiRes getEmployeeToCreateUCuencaIDMassive();
+
+    @GetMapping("empleado/datosEmpleadoParaCambiarEstadoMasivo")
+    ApiRes getEmployeeToUpdateRoleUCuencaIDMassive();
+
 }
