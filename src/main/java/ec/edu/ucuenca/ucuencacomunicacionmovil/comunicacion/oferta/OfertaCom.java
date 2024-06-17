@@ -10,5 +10,5 @@ import java.util.List;
 public interface OfertaCom {
 
     @GetMapping("periodo/buscarPorIdParaUcuencaid/{id}")
-    ApiRes getVigentPeriod(@PathVariable("id") Long id, @RequestHeader(value = "token")String token);
+    ApiRes getVigentPeriod(@PathVariable("id") int id, @RequestHeader(value = "token")String token);
 }
