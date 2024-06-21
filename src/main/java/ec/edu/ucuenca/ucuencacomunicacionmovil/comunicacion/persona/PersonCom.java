@@ -19,6 +19,11 @@ public interface PersonCom {
     @GetMapping("docente/buscarPorIdentificacion/{identificacion}")
     ApiRes getTeacherByIdentification(@RequestHeader("token") String token, @PathVariable("identificacion") String identification);
 
+    @GetMapping("alumno/buscarPorIdentificacion/{identificacion:.+}")
+    ApiRes buscarPorIdentificacion(
+            @PathVariable(value = "identificacion") String identificacion,
+            @RequestHeader("token") String token
+    );
 }
 
 
