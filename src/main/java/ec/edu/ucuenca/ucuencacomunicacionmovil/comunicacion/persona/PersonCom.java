@@ -12,5 +12,4 @@ public interface PersonCom {
 
     @GetMapping("individuoPersona/obtenerDatosPersonalesIndividuoPorIdentificacion/{identificacion}")
     public ApiRes getPersonalData(@PathVariable(value = "identificacion") String identification,@RequestHeader(value = "token")String token);
-
 }
