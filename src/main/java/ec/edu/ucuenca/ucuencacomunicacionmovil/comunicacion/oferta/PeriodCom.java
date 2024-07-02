@@ -1,12 +1,13 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.oferta;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@FeignClient(value = "oferta", url = "${url.oferta}")
+@FeignClient(value = "oferta", url = "${url.oferta}", configuration = FeingConfig.class)
 public interface PeriodCom {
 
     @GetMapping("periodo/buscarPeriodosVigentesClase/PRE")
