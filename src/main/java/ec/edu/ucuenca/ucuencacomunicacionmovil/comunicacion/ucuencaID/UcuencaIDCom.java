@@ -1,9 +1,10 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
 
-@FeignClient(name = "uceuncaID", url = "${library.ucuencaid.url}")
+@FeignClient(name = "uceuncaID", url = "${library.ucuencaid.url}", configuration = FeingConfig.class)
 public interface UcuencaIDCom {
     @GetMapping("ucuencaid/buscar/porIdentificacion/{identificacion}")
     public ApiRes obtenerUCuencaIDMasReciente(

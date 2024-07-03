@@ -1,11 +1,12 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.matricula;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-@FeignClient(name = "matricula", url = "${url.matricula}")
+@FeignClient(name = "matricula", url = "${url.matricula}", configuration = FeingConfig.class)
 public interface MatriculaCom {
     @GetMapping("estructuraCurricularXEstudiante/estadoEstructuraCurricular/unidad/0/estudiante/{idEstudiante}")
     ApiRes sacarIdsEstructurasCursandoPorIdEstudiante(
