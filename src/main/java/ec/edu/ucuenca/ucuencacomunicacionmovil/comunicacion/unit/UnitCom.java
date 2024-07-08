@@ -10,5 +10,5 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public interface UnitCom {
 
     @GetMapping("/unidad/buscarFacultadPorIdUnidadSinValidacionFacultad/{idUnit}")
-    public ApiRes getDependencyUnit(@PathVariable(value = "idUnit") String idUnit,@RequestHeader(value = "token")String token);
+    public ApiRes getDependencyUnit(@PathVariable(value = "idUnit") Long idUnit,@RequestHeader(value = "token")String token);
 }

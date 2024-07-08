@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.persona;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
 
@@ -22,4 +22,13 @@ public interface PersonCom {
     @PostMapping("persona/listarPersonaBasicaDTOPorIds")
     public ApiRes listarPersonaBasicaDTOPorIds(@RequestBody  List<Long> ids,
             @RequestHeader(value = "token") String token);
+
+    @GetMapping("empleado/buscarIdUnidadDependencia/{idPersona}")
+    public ApiRes findIdUnitDependency(@PathVariable("idPersona") Long idPersona,
+                                      @RequestHeader(value = "token")String token);
+
+
+    @GetMapping("empleadoDatosServidor/buscarPorIdEmpleado/{idEmpleado}")
+    public ApiRes findEmployeeServerbyId(@PathVariable("idEmpleado") Long idEmployee,
+                                       @RequestHeader(value = "token")String token);
 }
