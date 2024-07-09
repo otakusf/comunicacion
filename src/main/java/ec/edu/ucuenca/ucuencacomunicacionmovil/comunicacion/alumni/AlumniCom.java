@@ -21,6 +21,6 @@ public interface AlumniCom {
              @RequestHeader(value = "token")String token);
 
     @GetMapping("datosProfesional/buscarPorDatoAlumni/{idAlumni}")
-    public ApiRes getProfessionalData(@PathVariable("idAlumni") Long idAlumni,
+    public String getProfessionalData(@PathVariable("idAlumni") Long idAlumni,
              @RequestHeader(value = "token")String token);
 }
