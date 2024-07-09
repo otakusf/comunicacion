@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public interface AlumniCom {
     
     @GetMapping("images/{id}")
-    public ApiRes getImage(@PathVariable("id") String id,
+    public Map<String,String> getImage(@PathVariable("id") String id,
              @RequestHeader(value = "token")String token);
 
     @GetMapping("datosAlumni/buscarPorIdentificacion/{identification}")
