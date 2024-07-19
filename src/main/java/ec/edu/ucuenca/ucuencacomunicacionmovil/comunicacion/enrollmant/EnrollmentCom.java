@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 @FeignClient(value = "matricula", url = "${msMatriculaUrl}")
 public interface EnrollmentCom {
 
-    @GetMapping("estructuraCurricularXEstudiante/estadoEstructuraCurricularUcuencaId/unidad/0/estudiante/{idStudent}")
+    @GetMapping("estructuraCurricularXEstudiante/recuperarCarrerasPorUnidadYEstructuraCurricularEstudianteCursando/{idStudent}/0")
     public ApiRes getFacultyCareer(@PathVariable(value = "idStudent") Long idStudent, @RequestHeader(value = "token")String token);
 
 }
