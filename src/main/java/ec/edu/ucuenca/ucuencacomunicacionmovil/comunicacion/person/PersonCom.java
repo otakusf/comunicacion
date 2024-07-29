@@ -19,7 +19,7 @@ public interface PersonCom {
     public ApiRes buscarPersonaPorIdentificacionAndClase(@PathVariable("identificacion") String identificacion,
 			@PathVariable("clasePersona") String clasePersona, @RequestHeader(value = "token")String token);
 
-    @PostMapping("persona/listarPersonaBasicaDTOPorIds")
+    @PostMapping("persona/listarPersonaBasicaDTOPorIdsUcuencaid")
     public ApiRes listarPersonaBasicaDTOPorIds(@RequestBody  List<Long> ids,
             @RequestHeader(value = "token") String token);
 

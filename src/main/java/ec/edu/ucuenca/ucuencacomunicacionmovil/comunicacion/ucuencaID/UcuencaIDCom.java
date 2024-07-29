@@ -11,6 +11,7 @@ public interface UcuencaIDCom {
             @RequestParam(value = "n", required = false) Integer n);
     //@RequestHeader("Header-Name") String headerValue); por si necesitan agregar el token
 
+
     @GetMapping("ucuencaidAdministracion/buscarDatosPersonalesyUCuencaIDPorIdentificacionYRol/{identificacion}/{rol}")
     public ApiRes buscarDatosPersonalesyUCuencaIDPorIdentificacionYRol(
             @PathVariable("identificacion") String identificacion,
