@@ -4,10 +4,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ec.edu.ucuenca</groupId>
-	<artifactId>ucuenca-comunicacion-movil</artifactId>
+	<artifactId>ucuenca-comunicacion</artifactId>
 	<version>${VERSION_NUMBER}</version>
-	<name>ucuenca-comunicacion-movil</name>
-	<description>ucuenca-comunicacion-movil</description>
+	<name>ucuenca-comunicacion</name>
+	<description>ucuenca-comunicacion</description>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
