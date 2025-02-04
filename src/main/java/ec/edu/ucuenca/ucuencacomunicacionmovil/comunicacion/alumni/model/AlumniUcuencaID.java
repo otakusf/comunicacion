@@ -10,6 +10,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class AlumniUcuencaID {
-    public String professionalTitle;
-    public String yearGraduation;
+    public String nombreTitulo;
+    public String fechaRegistro;
 }

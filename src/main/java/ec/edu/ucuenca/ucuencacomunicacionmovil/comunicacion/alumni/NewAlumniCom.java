@@ -20,7 +20,7 @@ public interface NewAlumniCom {
             @PathVariable("identification") String identification
     );
 
-    @GetMapping("/v2/getAlumniData/{identification}")
+    @GetMapping("/v2/alumni/newDinarp/{identification}")
     List<AlumniUcuencaID> getAlumniData(
             @PathVariable("identification") String identification
     );

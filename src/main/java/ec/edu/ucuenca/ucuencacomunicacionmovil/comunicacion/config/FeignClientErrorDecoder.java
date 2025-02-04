@@ -1,5 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.config;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ResourceNotFoundException;
 import feign.Response;
 import feign.codec.ErrorDecoder;
 import org.springframework.http.HttpStatus;
@@ -13,7 +14,7 @@ public class FeignClientErrorDecoder implements ErrorDecoder {
 
         if (status == HttpStatus.NOT_FOUND) {
             // Manejo para 404
-            return new ResponseStatusException(HttpStatus.NOT_FOUND, "Resource not found: " + response.request().url());
+            return new ResourceNotFoundException("Resource not found: " + response.request().url());
         } else if (status.is4xxClientError()) {
             // Manejo genérico para otros errores 4xx
             return new ResponseStatusException(status, "Client error occurred: " + response.request().url());
