@@ -81,6 +81,14 @@
 		</dependency>
 
 		<dependency>
+			<groupId>jakarta.ws.rs</groupId>
+			<artifactId>jakarta.ws.rs-api</artifactId>
+			<version>3.1.0</version> <!-- O la versión más reciente -->
+			<scope>provided</scope>
+		</dependency>
+
+
+		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ms_app_ucuenca_modelo</artifactId>
 			<version>${VERSION_APP_UCUENCA_MODELO}</version>
