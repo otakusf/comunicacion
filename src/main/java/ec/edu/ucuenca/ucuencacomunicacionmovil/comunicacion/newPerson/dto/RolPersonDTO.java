@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RolPersonDTO {
-    private List<RolEmployeeTypeDTO> employeeTypes;
-    private List<RolStudentTypeDTO> studentTypes;
+    private List<EmployeeTypeDTO> employeeTypes;
+    private List<StudentTypeDTO> studentTypes;
 
 }
