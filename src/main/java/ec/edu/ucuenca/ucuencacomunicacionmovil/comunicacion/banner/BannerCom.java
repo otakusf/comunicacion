@@ -15,12 +15,11 @@ public interface BannerCom {
     @PostMapping("auth")
     String getToken(@RequestHeader("Authorization") String token);
 
-    @GetMapping("svq-cuenca-x-stac")
+    @GetMapping("api/svq-cuenca-x-stac")
     List<Calificacion> getCalificaciones(
             @RequestParam("criteria") String bannerID,
             @RequestHeader("Authorization") String token,
             @RequestHeader("Accept") String accept,
-            @RequestHeader("contentTypes") String contentType,
-            @RequestHeader("returnedMediaType") String returnedMediaType
+            @RequestHeader("Content-Type") String contentType
     );
 }
