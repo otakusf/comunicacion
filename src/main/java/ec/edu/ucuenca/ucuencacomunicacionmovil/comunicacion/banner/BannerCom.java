@@ -17,7 +17,7 @@ public interface BannerCom {
 
     @GetMapping("api/svq-cuenca-x-stac")
     List<Calificacion> getCalificaciones(
-            @RequestParam("criteria") String bannerID,
+            @RequestParam("criteria") String criteria,
             @RequestHeader("Authorization") String token,
             @RequestHeader("Accept") String accept,
             @RequestHeader("Content-Type") String contentType
