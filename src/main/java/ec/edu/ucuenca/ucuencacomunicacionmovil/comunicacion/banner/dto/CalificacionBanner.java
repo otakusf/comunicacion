@@ -9,7 +9,7 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Calificacion {
+public class CalificacionBanner {
 
     @JsonProperty("banner_id")
     private String bannerId;
@@ -36,6 +36,6 @@ public class Calificacion {
     private String nombreAsignatura;
 
     @JsonProperty("componentes_calificacion")
-    private List<ComponenteCalificacion> componentesCalificacion;
+    private List<ComponenteCalificacionBanner> componentesCalificacion;
 }
 

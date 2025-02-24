@@ -7,13 +7,16 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ComponenteCalificacion {
+public class ComponenteCalificacionBanner {
 
     @JsonProperty("cod_componente")
     private int codComponente;
 
     @JsonProperty("nombre_componente")
     private String nombreComponente;
+
+    @JsonProperty("desc_componente")
+    private String descComponente;
 
     @JsonProperty("peso_nota")
     private int pesoNota;

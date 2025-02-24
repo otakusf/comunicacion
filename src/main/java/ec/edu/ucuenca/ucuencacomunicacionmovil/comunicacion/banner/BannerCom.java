@@ -1,6 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.Calificacion;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.CalificacionBanner;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.TipoComponenteCalificacion;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +17,15 @@ public interface BannerCom {
     String getToken(@RequestHeader("Authorization") String token);
 
     @GetMapping("api/svq-cuenca-x-stac")
-    List<Calificacion> getCalificaciones(
+    List<CalificacionBanner> getCalificaciones(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
+
+    @GetMapping("api/svq-cuenca-x-gcom")
+    List<TipoComponenteCalificacion> getTipoComponente(
             @RequestParam("criteria") String criteria,
             @RequestHeader("Authorization") String token,
             @RequestHeader("Accept") String accept,
