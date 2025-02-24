@@ -1,7 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.CalificacionBanner;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.TipoComponenteCalificacion;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,6 +25,37 @@ public interface BannerCom {
 
     @GetMapping("api/svq-cuenca-x-gcom")
     List<TipoComponenteCalificacion> getTipoComponente(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
+    @GetMapping("api/svq-cuenca-x-ifma")
+    List<InformacionAcademicaEstudianteBanner> getInformacionAcademica(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
+
+    @GetMapping("api/svq-cuenca-x-prle")
+    List<CarreraBanner> getCarrera(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
+
+    @GetMapping("api/svq-cuenca-x-stuc")
+    List<EstructuraCurricularBanner> getEstructuraCurricular(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
+
+    @GetMapping("api/svq-cuenca-x-avac")
+    List<AvanceAcademicoBanner> getAvanceAcademico(
             @RequestParam("criteria") String criteria,
             @RequestHeader("Authorization") String token,
             @RequestHeader("Accept") String accept,
