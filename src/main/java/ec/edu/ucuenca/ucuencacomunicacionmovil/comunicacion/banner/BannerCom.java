@@ -1,7 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.Calificacion;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.ExternalScheduleDTO;
+import ec.edu.ucuenca.ms_app_ucuenca.dto.HorarioDocenteDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import jakarta.ws.rs.QueryParam;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -25,14 +25,44 @@ public interface BannerCom {
             @RequestHeader("Content-Type") String contentType
     );
 
-    @GetMapping("svq-cuenca-x-hstu")
+    @GetMapping("api/svq-cuenca-x-hstu")
     ExternalScheduleDTO[] getScheduleStudent(
-            @QueryParam("criteria") String criteria,
+            @RequestParam("criteria") String criteria,
             @RequestHeader("Authorization") String bearerToken,
             @RequestHeader("Accept") String accept,
-            @RequestHeader("contentTypes") String contentType,
+            @RequestHeader("Content-Type") String contentType,
             @RequestHeader("returnedMediaType") String returnedMediaType
             
     );
+    @GetMapping("/api/buildings")
+    List<BuildingDTO> getAllBuildings(
 
+            @RequestHeader("Authorization") String bearerToken
+
+    );
+    @GetMapping("/api/svq-cuenca-x-camp")
+    List<CampusDTO> getAllCampus(
+
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/svq-cuenca-x-bldg")
+    List<CampBuildingDTO> getCampusWithBuildings(
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/svq-cuenca-x-hdoc")
+    List<TeacherScheduleDTO> getScheduleTeacher(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
 }
