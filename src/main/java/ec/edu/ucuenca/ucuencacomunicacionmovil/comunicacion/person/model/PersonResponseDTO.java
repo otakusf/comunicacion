@@ -6,8 +6,11 @@ import lombok.Data;
 @Data
 public class PersonResponseDTO {
     private PersonDTO person;
-    private String firstNames;
-    private String lastNames;
+    private String names;
+    private String firstName;
+    private String firstLastName;
+    private String secondName;
+    private String secondLastName;
     private Boolean isDisabled;
     private Boolean isPatient;
     private Long naturalPersonId;
