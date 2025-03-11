@@ -11,4 +11,5 @@ import lombok.Setter;
 @NoArgsConstructor
 public class CargoSGP {
     private TipoServidorSGP tipoServidorSGP;
+    private String descripcion;
 }
