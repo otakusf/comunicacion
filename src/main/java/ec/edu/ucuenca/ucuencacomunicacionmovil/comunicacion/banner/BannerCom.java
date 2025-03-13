@@ -3,6 +3,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
 import ec.edu.ucuenca.ms_app_ucuenca.dto.HorarioDocenteDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.periodo.CourseDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import jakarta.ws.rs.QueryParam;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -104,5 +105,11 @@ public interface BannerCom {
             @RequestHeader("Accept") String accept,
             @RequestHeader("Content-Type") String contentType,
             @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/academic-periods")
+    List<CourseDto> getPeriodCourses(
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestParam("criteria") String criteria
     );
 }
