@@ -110,4 +110,14 @@ public interface BannerCom {
             @RequestHeader("Content-Type") String contentType,
             @RequestHeader("returnedMediaType") String returnedMediaType
     );
+
+    @GetMapping("/api/svq-cuenca-x-schd")
+    List<ComponenteAprendizajeDTO> getComponenteAprendizaje(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
 }
