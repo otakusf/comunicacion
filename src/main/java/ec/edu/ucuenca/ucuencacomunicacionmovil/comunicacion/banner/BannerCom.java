@@ -112,4 +112,46 @@ public interface BannerCom {
             @RequestHeader("Authorization") String bearerToken,
             @RequestParam("criteria") String criteria
     );
+
+    @GetMapping("/api/svq-cuenca-x-schd")
+    List<ComponenteAprendizajeDTO> getComponenteAprendizaje(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/svq-cuenca-x-levl")
+    List<NivelAcademicoDTO> getNivelAcademico(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/svq-cuenca-x-levl")
+    List<NivelAcademicoDTO> getAllNivelesAcademicos(
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+    @GetMapping("/api/academic-periods")
+    List<CourseDto> getAllPeriodCourses(
+            @RequestHeader("Authorization") String bearerToken
+    );
+
+    @GetMapping("/api/svq-cuenca-x-schd")
+    List<ComponenteAprendizajeDTO> getAllComponenteAprendizaje(
+            @RequestHeader("Authorization") String bearerToken,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType,
+            @RequestHeader("returnedMediaType") String returnedMediaType
+    );
+
+//    @GetMapping("/api/svq-cuenca-x-insm")
+
 }
