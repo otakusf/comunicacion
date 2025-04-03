@@ -56,4 +56,3 @@ public class AvanceAcademicoBanner {
     @JsonProperty("cod_tipo_calificacion")
     private String codTipoCalificacion;
 }
-

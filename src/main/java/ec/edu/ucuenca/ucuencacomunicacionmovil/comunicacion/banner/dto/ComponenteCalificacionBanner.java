@@ -30,3 +30,4 @@ public class ComponenteCalificacionBanner {
     @JsonProperty("cod_tip_nota")
     private String codTipNota;
 }
+

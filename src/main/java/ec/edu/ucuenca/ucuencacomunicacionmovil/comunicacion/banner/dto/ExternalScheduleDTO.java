@@ -25,8 +25,14 @@ public class ExternalScheduleDTO {
     @JsonProperty("fech_fin_clas")
     private String fechaFin;
 
+    @JsonProperty("cod_program")
+    private String codProgram ;
+
     @JsonProperty("cod_tip_periodo")
     private String tipoPeriodo;
+
+    @JsonProperty("desc_tip_periodo")
+    private String descTipoPeriodo;
 
     @JsonProperty("cod_nivel")
     private String level;
@@ -42,6 +48,9 @@ public class ExternalScheduleDTO {
 
     @JsonProperty("cod_comp_aprend")
     private String learningComponent;
+
+    @JsonProperty("comp_aprend_desc")
+    private String learningComponentDescription;
 
     @JsonProperty("grup_subgrup")
     private String group;

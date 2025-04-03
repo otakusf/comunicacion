@@ -38,3 +38,4 @@ public class CalificacionBanner {
     @JsonProperty("componentes_calificacion")
     private List<ComponenteCalificacionBanner> componentesCalificacion;
 }
+
