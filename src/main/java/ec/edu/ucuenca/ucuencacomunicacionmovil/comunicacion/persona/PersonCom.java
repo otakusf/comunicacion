@@ -3,9 +3,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.persona;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,6 +28,23 @@ public interface PersonCom {
 
     @GetMapping("persona/obtenerRoles/{identificacion}")
     List<String> getRolesByIdentification(@PathVariable("identificacion") String identification);
+
+    @GetMapping("persona/buscarIdPersonaIdentificacionAndTipoClase/{identificacion}/{clasePersona}")
+    public ApiRes buscarPersonaPorIdentificacionAndClase(@PathVariable("identificacion") String identificacion,
+                                                         @PathVariable("clasePersona") String clasePersona, @RequestHeader(value = "token")String token);
+
+    @PostMapping("persona/listarPersonaBasicaDTOPorIds")
+    public ApiRes listarPersonaBasicaDTOPorIds(@RequestBody List<Long> ids,
+                                               @RequestHeader(value = "token") String token);
+
+    @GetMapping("empleado/buscarIdUnidadDependencia/{idPersona}")
+    public ApiRes findIdUnitDependency(@PathVariable("idPersona") Long idPersona,
+                                       @RequestHeader(value = "token")String token);
+
+
+    @GetMapping("empleadoDatosServidor/buscarPorIdEmpleado/{idEmpleado}")
+    public ApiRes findEmployeeServerbyId(@PathVariable("idEmpleado") Long idEmployee,
+                                         @RequestHeader(value = "token")String token);
 }
 
 

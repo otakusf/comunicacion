@@ -54,4 +54,7 @@ public interface MatriculaCom {
             @PathVariable(value = "idOferta") Long idOferta,
             @RequestHeader("token") String token
     );
+
+    @GetMapping("estructuraCurricularXEstudiante/recuperarCarrerasPorUnidadYEstructuraCurricularEstudianteCursando/{idStudent}/0")
+    public ApiRes getFacultyCareer(@PathVariable(value = "idStudent") Long idStudent, @RequestHeader(value = "token")String token);
 }
