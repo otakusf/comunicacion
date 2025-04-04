@@ -11,4 +11,3 @@ public class FeingConfig {
         return new CustomErrorDecoder();
     }
 }
-

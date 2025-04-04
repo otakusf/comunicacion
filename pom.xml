@@ -4,10 +4,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ec.edu.ucuenca</groupId>
-	<artifactId>ucuenca-comunicacion-movil</artifactId>
+	<artifactId>ucuenca-comunicacion</artifactId>
 	<version>${VERSION_NUMBER}</version>
-	<name>ucuenca-comunicacion-movil</name>
-	<description>ucuenca-comunicacion-movil</description>
+	<name>ucuenca-comunicacion</name>
+	<description>ucuenca-comunicacion</description>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -84,6 +84,14 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
+
+		<dependency>
+			<groupId>jakarta.ws.rs</groupId>
+			<artifactId>jakarta.ws.rs-api</artifactId>
+			<version>3.1.0</version> <!-- O la versión más reciente -->
+			<scope>provided</scope>
+		</dependency>
+
 
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
