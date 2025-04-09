@@ -160,6 +160,12 @@ public interface BannerCom {
             @RequestHeader("returnedMediaType") String returnedMediaType
     );
 
-//    @GetMapping("/api/svq-cuenca-x-insm")
+    @GetMapping("/api/persons")
+    List<CredentialsDTO> getAllCredentials(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType
+    );
 
 }
