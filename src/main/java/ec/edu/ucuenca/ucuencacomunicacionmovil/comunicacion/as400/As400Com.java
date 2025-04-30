@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 
+import java.util.List;
+
 @FeignClient(
         value = "as400",
         url = "${msAs400Url}",
@@ -19,4 +21,11 @@ public interface As400Com {
             @PathVariable("identificacion") String identificacion,
             @RequestHeader(value = "token") String token
     );
+
+    @GetMapping("/listarTodosLosServidores")
+    ApiResponse<List<EmployeeDataInformation>> getAllServer(
+            @RequestHeader(value = "token") String token
+    );
+
+
 }

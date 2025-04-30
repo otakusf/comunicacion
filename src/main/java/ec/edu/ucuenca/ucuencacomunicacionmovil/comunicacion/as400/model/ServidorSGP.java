@@ -12,4 +12,5 @@ import lombok.Setter;
 public class ServidorSGP {
     private DependenciaSGP dependenciaSGP;
     private CargoSGP cargoSGP;
+    private String idPersona;
 }
