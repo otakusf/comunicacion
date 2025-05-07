@@ -1,6 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.notification.model;
 
 import java.util.List;
+import java.util.Map;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,5 +18,7 @@ public class NotificationRequestBody {
     private String campus;
     private DataBody data;
     private List<String> users;
+    private List<String> usersIgnore;
+    private Map<String, Object> messageArgs;
 
 }
