@@ -26,6 +26,4 @@ public interface As400Com {
     ApiResponse<List<EmployeeDataInformation>> getAllServer(
             @RequestHeader(value = "token") String token
     );
-
-
 }
