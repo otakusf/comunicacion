@@ -18,7 +18,6 @@
 
 
 	<properties>
-		<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 		<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 		<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -36,7 +35,6 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
-				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -44,7 +42,6 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-test-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
-				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -52,7 +49,6 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-preprod-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
-				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -60,7 +56,6 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
-				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 		<profile>
@@ -68,7 +63,6 @@
 			<properties>
 				<VERSION_NUMBER>0.0.1-RELEASE</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-RELEASE</VERSION_UTIL>
-				<VERSION_APP_UCUENCA_MODELO>0.0.1-SNAPSHOT</VERSION_APP_UCUENCA_MODELO>
 			</properties>
 		</profile>
 	</profiles>
@@ -87,13 +81,6 @@
 			<scope>provided</scope>
 		</dependency>
 
-
-		<dependency>
-			<groupId>ec.edu.ucuenca</groupId>
-			<artifactId>ms_app_ucuenca_modelo</artifactId>
-			<version>${VERSION_APP_UCUENCA_MODELO}</version>
-		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -104,18 +91,12 @@
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-openfeign</artifactId>
-			<version>4.1.1</version>
 		</dependency>
 
 		<dependency>
 			<groupId>io.github.resilience4j</groupId>
 			<artifactId>resilience4j-circuitbreaker</artifactId>
 			<version>2.1.0</version>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-openfeign</artifactId>
 		</dependency>
 
 		<dependency>
