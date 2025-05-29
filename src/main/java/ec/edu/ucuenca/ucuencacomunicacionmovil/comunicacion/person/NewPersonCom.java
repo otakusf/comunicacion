@@ -1,5 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonDataUcuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.NaturalPersonClassDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.PersonResponseDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.StudentDTO;
@@ -25,5 +26,11 @@ public interface NewPersonCom {
     @GetMapping("student/findByIdentification/{identificacion}")
     List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
                                                    @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByIdentificationUCUENCAID/{identificacion}")
+    PersonDataUcuencaID searchInformationUCuencaIDByIdentification(
+            @PathVariable("identificacion") String identificacion,
+            @RequestHeader("token") String token
+    );
 
 }

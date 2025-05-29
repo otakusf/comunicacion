@@ -17,6 +17,9 @@ public class InformacionAcademicaEstudianteBanner {
     @JsonProperty("cod_programa")
     private String codPrograma;
 
+    @JsonProperty("desc_programa")
+    private String descPrograma;
+
     @JsonProperty("cod_per_efec")
     private String codPerEfec;
 
