@@ -1,11 +1,10 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 
 
 

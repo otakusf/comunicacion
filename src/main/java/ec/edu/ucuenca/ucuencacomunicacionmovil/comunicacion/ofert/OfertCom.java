@@ -1,8 +1,9 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ofert;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID.ApiRes;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
+
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 
 @FeignClient(value = "ofert", url = "${msOfertaUrl}")
 public interface OfertCom {

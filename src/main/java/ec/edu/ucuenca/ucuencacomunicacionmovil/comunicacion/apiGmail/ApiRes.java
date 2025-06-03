@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail;
 
 public class ApiRes {
     private String status;
