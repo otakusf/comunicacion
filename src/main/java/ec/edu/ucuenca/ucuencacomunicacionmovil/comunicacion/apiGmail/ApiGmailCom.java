@@ -10,4 +10,7 @@ public interface ApiGmailCom {
 
     @PostMapping("/enviarCorreo")
     ResponseEntity<String> enviarCorreo(@RequestBody DatosRequest datosRequest);
+
+    @PostMapping("/enviarCorreo")
+    ResponseEntity<String> enviarCorreo(@RequestBody EmailRequestDto datosRequest);
 }
