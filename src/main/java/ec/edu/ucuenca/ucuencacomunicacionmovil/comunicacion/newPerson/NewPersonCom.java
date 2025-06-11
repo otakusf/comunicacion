@@ -1,7 +1,10 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.BannerDataInformationDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.EmployeeDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDetailDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonIdentificationDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPersonDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
@@ -42,4 +45,22 @@ public interface NewPersonCom {
     void updateImage(@PathVariable("identification") String identification,
             @RequestHeader(value = "token") String token,
             @RequestBody Map<String, String> body);
+
+    @GetMapping("naturalPerson/findDetailDTOByIdentification/{identificacion}")
+    NaturalPersonDetailDTO searchNaturalPersonDetailByIdentification(
+            @PathVariable("identificacion") String identificacion,
+            @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByIdentification/{identificacion}")
+    NaturalPersonDTO searchNaturalPersonByIdentification(@PathVariable("identificacion") String identificacion,
+            @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByBannerIdBasicDTO/{bannerId}")
+    BannerDataInformationDTO searchNaturalPersonByBannerId(@PathVariable("bannerId") String bannerId,
+            @RequestHeader("token") String token);
+
+    @GetMapping("identificationType/findById/{typeId}")
+    PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
+            @RequestHeader("token") String token);
+
 }
