@@ -1,0 +1,67 @@
+package ec.edu.ucuenca.ucuencacomunicacionmovil.configuration;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.concurrent.TimeUnit;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import feign.Request;
+import feign.RequestInterceptor;
+
+@Configuration
+public class BannerConfig {
+
+    @Value("${nova.registrationUser}")
+    private String regUsername;
+
+    @Value("${nova.resgistrationPasswd}")
+    private String regPassword;
+
+    @Value("${nova.activeCRNUser}")
+    private String actUsername;
+
+    @Value("${nova.activeCRNPasswd}")
+    private String actPassword;
+
+    @Bean
+    RequestInterceptor dynamicAuthInterceptor() {
+        return requestTemplate -> {
+            String url = requestTemplate.url(); // Only contains the path, NOT full URL
+
+            if (url.contains("api")) {
+                return;
+            }
+
+            String username = null;
+            String password = null;
+
+            if (url.contains("SZWSCEDU")) {
+                username = actUsername;
+                password = actPassword;
+            } else if (url.contains("SZWSLBHD")) {
+                username = regUsername;
+                password = regPassword;
+            }
+
+            if (username != null && password != null) {
+                String auth = username + ":" + password;
+                String encodedAuth = Base64.getEncoder().encodeToString(auth.getBytes(StandardCharsets.UTF_8));
+                requestTemplate.header("Authorization", "Basic " + encodedAuth);
+            }
+        };
+    }
+
+    @Bean
+    Request.Options feignOptions() {
+        return new Request.Options(
+                5,
+                TimeUnit.MINUTES,
+                5,
+                TimeUnit.MINUTES,
+                true);
+    }
+
+}

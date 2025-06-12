@@ -1,0 +1,68 @@
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+/**
+ * Class dto entollment for banner by return after created coupon
+ * 
+ * @author david.penafiel
+ * @version 2.0
+ */
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class ComEnrollmentBannerDto {
+
+    // Student information
+    private String firstLastName;
+    private String secondLastName;
+    private String firstName;
+    private String middleName;
+    private String persMainStreet;
+    private String persAddressCity;
+    // private String persAddressCountry;
+    private String persAddressNation;
+    private String cellPhoneNumber;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
+    private String birthdate;
+
+    private String maritalStatusCode;
+    private String sexCode;
+    private String emailAddress;
+    private String documentCode;
+    private String documentNumber;
+    private String tutorFirstLastName;
+    private String tutorSecondLastName;
+    private String tutorFirstName;
+    private String tutorMiddleName;
+    private String tutorDocumentCode;
+    private String tutorDocumentNumber;
+    private String tutorReltCode;
+    private String billPhoneNumber;
+    private String billMainStreet;
+    private String billAddressCity;
+    private String billAddressNation;
+    private String billEmailAddress;
+    private String admissionTypeCode;
+    private String studentTypeCode;
+    private String residenceCode;
+    private String entryTermCode;
+    private String levelCode;
+    private String campusCode;
+    private String program;
+    private String crnCourse;
+    private String payDetailCode;
+    private String payAmount;
+    private String payOrigin;
+    private String payDiscountDetail;
+    private String payDiscountAmount;
+}
