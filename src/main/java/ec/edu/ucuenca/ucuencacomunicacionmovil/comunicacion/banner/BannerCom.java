@@ -1,7 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
-import ec.edu.ucuenca.ms_app_ucuenca.dto.HorarioDocenteDTO;
+
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.banner.dto.periodo.CourseDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
