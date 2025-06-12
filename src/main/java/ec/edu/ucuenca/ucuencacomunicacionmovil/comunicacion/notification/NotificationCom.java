@@ -15,10 +15,10 @@ public interface NotificationCom {
 
     @PostMapping("/notification/send-all-users")
     ResponseEntity<?> sendToAllUsers(@RequestBody Map<String, Object> notificationRequestBody,
-            @RequestHeader("token") String token);
+            @RequestHeader("x-api-key") String token);
 
     @PostMapping("/notification/send")
     ResponseEntity<?> sendToSpecificUsers(@RequestBody Map<String, Object> notificationRequestBody,
-            @RequestHeader("token") String token);
+            @RequestHeader("x-api-key") String token);
 
 }
