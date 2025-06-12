@@ -11,10 +11,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class DinarpConfig {
 
-    @Value("${dinar_usr1:dinarp}")
+    @Value("${dinar_usr:dinarp}")
     private String username;
 
-    @Value("${dinar_passwd1:dinarp}")
+    @Value("${dinar_passwd:dinarp}")
     private String password;
 
     @Bean
