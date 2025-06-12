@@ -14,16 +14,16 @@ import feign.RequestInterceptor;
 @Configuration
 public class BannerConfig {
 
-    @Value("${nova.registrationUser}")
+    @Value("${nova.registrationUser:UCu3nC4}")
     private String regUsername;
 
-    @Value("${nova.resgistrationPasswd}")
+    @Value("${nova.resgistrationPasswd:4ll0w4cc3ss}")
     private String regPassword;
 
-    @Value("${nova.activeCRNUser}")
+    @Value("${nova.activeCRNUser:admin}")
     private String actUsername;
 
-    @Value("${nova.activeCRNPasswd}")
+    @Value("${nova.activeCRNPasswd:admin}")
     private String actPassword;
 
     @Bean
