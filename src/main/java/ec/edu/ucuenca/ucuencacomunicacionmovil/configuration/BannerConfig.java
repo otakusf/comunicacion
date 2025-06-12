@@ -7,23 +7,25 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 
 import feign.Request;
 import feign.RequestInterceptor;
 
 @Configuration
+@Component
 public class BannerConfig {
 
-    @Value("${nova.registrationUser}")
+    @Value("${nova.registrationUser:UCu3nC4}")
     private String regUsername;
 
-    @Value("${nova.resgistrationPasswd}")
+    @Value("${nova.resgistrationPasswd:4ll0w4cc3ss}")
     private String regPassword;
 
-    @Value("${nova.activeCRNUser}")
+    @Value("${nova.activeCRNUser:admin}")
     private String actUsername;
 
-    @Value("${nova.activeCRNPasswd}")
+    @Value("${nova.activeCRNPasswd:admin}")
     private String actPassword;
 
     @Bean
