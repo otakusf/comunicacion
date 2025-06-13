@@ -13,4 +13,5 @@ public class ServidorSGP {
     private DependenciaSGP dependenciaSGP;
     private CargoSGP cargoSGP;
     private String idPersona;
+    private TipoServidorSGP tipoServidorSGP;
 }
