@@ -6,6 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 
@@ -13,9 +14,11 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 public interface NotificationCom {
 
     @PostMapping("/notification/send-all-users")
-    ResponseEntity<?> sendToAllUsers(@RequestBody Map<String, Object> notificationRequestBody);
+    ResponseEntity<?> sendToAllUsers(@RequestBody Map<String, Object> notificationRequestBody,
+            @RequestHeader("token") String token);
 
     @PostMapping("/notification/send")
-    ResponseEntity<?> sendToSpecificUsers(@RequestBody Map<String, Object> notificationRequestBody);
+    ResponseEntity<?> sendToSpecificUsers(@RequestBody Map<String, Object> notificationRequestBody,
+            @RequestHeader("token") String token);
 
 }

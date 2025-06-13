@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class FeingConfig {
     @Bean
-    public ErrorDecoder errorDecoder(){
+    ErrorDecoder errorDecoder() {
         return new CustomErrorDecoder();
     }
 }

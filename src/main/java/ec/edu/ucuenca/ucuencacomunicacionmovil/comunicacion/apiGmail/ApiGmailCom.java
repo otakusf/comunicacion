@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ucuencaID;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
@@ -10,4 +10,7 @@ public interface ApiGmailCom {
 
     @PostMapping("/enviarCorreo")
     ResponseEntity<String> enviarCorreo(@RequestBody DatosRequest datosRequest);
+
+    @PostMapping("/enviarCorreo")
+    ResponseEntity<String> enviarCorreo(@RequestBody EmailRequestDto datosRequest);
 }
