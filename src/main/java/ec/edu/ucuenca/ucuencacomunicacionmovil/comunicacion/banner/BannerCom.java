@@ -67,6 +67,13 @@ public interface BannerCom {
             @RequestHeader("Accept") String accept,
             @RequestHeader("Content-Type") String contentType);
 
+    @GetMapping("api/svq-cuenca-x-prec")
+    List<AuxInfoCourseDTO> getAuxCourseInfo(
+            @RequestParam("criteria") String criteria,
+            @RequestHeader("Authorization") String token,
+            @RequestHeader("Accept") String accept,
+            @RequestHeader("Content-Type") String contentType);
+
     @GetMapping("api/svq-cuenca-x-hstu")
     ExternalScheduleDTO[] getScheduleStudent(
             @RequestParam("criteria") String criteria,
