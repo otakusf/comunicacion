@@ -59,9 +59,9 @@ public class BannerConfig {
     @Bean
     Request.Options feignOptions() {
         return new Request.Options(
-                5,
+                10,
                 TimeUnit.MINUTES,
-                5,
+                10,
                 TimeUnit.MINUTES,
                 true);
     }
