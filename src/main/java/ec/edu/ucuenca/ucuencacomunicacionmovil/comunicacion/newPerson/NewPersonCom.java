@@ -7,6 +7,7 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.Natura
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonIdentificationDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPersonDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.AcademicDataDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -62,5 +63,11 @@ public interface NewPersonCom {
     @GetMapping("identificationType/findById/{typeId}")
     PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
             @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+    AcademicDataDto findAcademicDataByIdentification(
+            @PathVariable("identificacion") String identificacion,
+            @RequestHeader("token") String token
+    );
 
 }
