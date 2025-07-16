@@ -5,11 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.errores.*;
 import feign.Response;
 import feign.codec.ErrorDecoder;
+import jakarta.servlet.UnavailableException;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.TimeoutException;
 
 @Slf4j
 public class CustomErrorDecoder implements ErrorDecoder {
@@ -27,8 +29,8 @@ public class CustomErrorDecoder implements ErrorDecoder {
             case 404 -> new NotFoundException("404 NOT FOUND: " + errorMessage + " [" + url + "]");
             case 409 -> new ResourceAlreadyExistsException("409 CONFLICT: " + errorMessage + " [" + url + "]");
             case 500 -> new InternalServerErrorException("500 INTERNAL SERVER ERROR: " + errorMessage + " [" + url + "]");
-            case 502 -> new BadRequestException("Bad Gateway: " + url + "/" + getPath(methodKey));
-            case 503 -> new BadRequestException("Unavailable Service: " + url + "/" + getPath(methodKey));
+            case 502 -> new TimeoutException("Bad Gateway: " + url + "/" + getPath(methodKey));
+            case 503 -> new UnavailableException("Unavailable Service: " + url + "/" + getPath(methodKey));
 
             default -> new Exception(response.status() + " ERROR: " + errorMessage + " [" + url + "]");
         };
