@@ -49,6 +49,11 @@ public interface BannerCom {
             @RequestHeader("Accept") String accept,
             @RequestHeader("Content-Type") String contentType);
 
+    @GetMapping("api/svq-cuenca-x-coll")
+    @Headers("Accept: application/vnd.hedtech.integration.v1.0.0+json")
+    List<FacultyDataDTO> getFacultyInformationV2(
+            @RequestParam("criteria") String criteria);
+
     @GetMapping("/api/svq-cuenca-x-coll")
     @Headers("Accept: application/vnd.hedtech.integration.v1.0.0+json")
     List<FacultyDataDTO> getAllFaculty();
