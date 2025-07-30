@@ -34,7 +34,7 @@ public interface UsersCom {
             @RequestBody  UserAccountDto userAccountDto
     );
 
-    @DeleteMapping
+    @DeleteMapping("/accounts/delete")
     UsersDataDTO deleteExternalAccount(
             @RequestParam("email") String email,
             @RequestHeader("token") String token
