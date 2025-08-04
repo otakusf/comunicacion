@@ -20,7 +20,7 @@ import java.util.Map;
 
 @FeignClient(name = "msNewPerson", url = "${msNewPerson}", configuration = FeingConfig.class)
 public interface NewPersonCom {
-    @GetMapping("naturalPerson/findClassesByIdentification/{identification}")
+    @GetMapping("naturalPerson/findClassesByIdentificationApp/{identification}")
     RolPersonDTO getRoles(
             @PathVariable("identification") String identification);
 
