@@ -1,12 +1,6 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.BannerDataInformationDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.EmployeeDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDetailDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonIdentificationDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPersonDTO;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -62,5 +56,9 @@ public interface NewPersonCom {
     @GetMapping("identificationType/findById/{typeId}")
     PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
             @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+    AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
+                                                        @RequestHeader("token") String token);
 
 }
