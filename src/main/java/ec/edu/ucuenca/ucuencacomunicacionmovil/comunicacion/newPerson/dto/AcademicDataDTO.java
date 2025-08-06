@@ -11,6 +11,7 @@ public class AcademicDataDTO {
     private Long identificationTypeId;
     private String cellphoneNumber;
     private String phoneNumber;
+    private String email;
     private String institutionalEmail;
     private String bannerId;
 }

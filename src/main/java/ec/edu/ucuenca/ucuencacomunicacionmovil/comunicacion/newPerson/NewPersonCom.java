@@ -57,10 +57,8 @@ public interface NewPersonCom {
     PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
             @RequestHeader("token") String token);
 
+    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+    AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
+                                                        @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identification}")
-    AcademicDataDTO searchAcademicDataByIdentification(
-            @PathVariable("identification") String identification,
-            @RequestHeader("token") String token
-    );
 }
