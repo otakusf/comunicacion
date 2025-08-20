@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto.ImageProcessingResponseDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto.ResponseAlfrescoDTO;
 import feign.Headers;
 
@@ -22,4 +23,10 @@ public interface AlfrescoCom {
     @PostMapping(value = "/documentos/cargar_archivo/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @Headers("Content-Type: multipart/form-data")
     ResponseAlfrescoDTO uploadImage(@RequestPart("file") MultipartFile file, @RequestPart("carpeta") String carpeta);
+
+    @PostMapping(value = "/documentos/uploadMultiresPersonImage", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Headers("Content-Type: multipart/form-data")
+    ImageProcessingResponseDTO uploadMultiresPersonImage(@RequestPart("file") MultipartFile file,
+            @RequestPart("metadata") String metadata);
+
 }
