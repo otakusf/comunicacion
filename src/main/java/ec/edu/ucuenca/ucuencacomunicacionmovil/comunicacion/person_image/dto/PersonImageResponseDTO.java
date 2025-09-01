@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.personImage.dto;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person_image.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

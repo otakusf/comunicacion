@@ -2,7 +2,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto;
 
 import java.util.List;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.personImage.dto.PersonImageResponseDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person_image.dto.PersonImageResponseDTO;
 import lombok.Data;
 
 @Data
