@@ -19,5 +19,5 @@ public class PersonDataUcuencaID {
     private String phoneNumber;
     private String institutionalEmail;
     private String photoId;
-    private List<PersonImageResponseDTO> personImages;
+    private List<PersonImageResponseDTO> photos;
 }
