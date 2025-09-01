@@ -1,5 +1,8 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto;
 
+import java.util.List;
+
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.personImage.dto.PersonImageResponseDTO;
 import lombok.Data;
 
 @Data
@@ -16,4 +19,5 @@ public class PersonDataUcuencaID {
     private String phoneNumber;
     private String institutionalEmail;
     private String photoId;
+    private List<PersonImageResponseDTO> personImages;
 }

@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person_image.dto;
 
 import java.util.Map;
 

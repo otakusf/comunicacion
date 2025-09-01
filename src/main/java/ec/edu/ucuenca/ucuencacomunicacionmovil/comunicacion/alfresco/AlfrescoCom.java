@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto.ImageProcessingResponseDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto.ResponseAlfrescoDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person_image.dto.ImageProcessingResponseDTO;
 import feign.Headers;
 
 @FeignClient(value = "alfresco", url = "${msAlfrescoUrl}")

@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alfresco.dto;
+package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.personImage.dto;
 
 import lombok.Data;
 
