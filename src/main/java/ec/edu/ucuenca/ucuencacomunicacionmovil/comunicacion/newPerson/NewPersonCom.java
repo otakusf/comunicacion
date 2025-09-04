@@ -14,51 +14,56 @@ import java.util.Map;
 
 @FeignClient(name = "msNewPerson", url = "${msNewPerson}", configuration = FeingConfig.class)
 public interface NewPersonCom {
-    @GetMapping("naturalPerson/findClassesByIdentification/{identification}")
-    RolPersonDTO getRoles(
-            @PathVariable("identification") String identification);
+        @GetMapping("naturalPerson/findClassesByIdentification/{identification}")
+        RolPersonDTO getRoles(
+                        @PathVariable("identification") String identification);
 
-    @GetMapping("student/findByIdentification/{identificacion}")
-    List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
-            @RequestHeader("token") String token);
+        @GetMapping("student/findByIdentification/{identificacion}")
+        List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("employee/findByIdentification/{identificacion}")
-    List<EmployeeDTO> searchEmployeeByIdentification(@PathVariable("identificacion") String identificacion,
-            @RequestHeader("token") String token);
+        @GetMapping("employee/findByIdentification/{identificacion}")
+        List<EmployeeDTO> searchEmployeeByIdentification(@PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findById/{personId}")
-    NaturalPersonDTO getPersonaPorId(@PathVariable long personId,
-            @RequestHeader(value = "token") String token);
+        @GetMapping("naturalPerson/findById/{personId}")
+        NaturalPersonDTO getPersonaPorId(@PathVariable long personId,
+                        @RequestHeader(value = "token") String token);
 
-    @GetMapping("naturalPerson/findByIdentification/{identification}")
-    NaturalPersonDTO getPersonaPorIdentification(
-            @PathVariable("identification") String identification,
-            @RequestHeader(value = "token") String token);
+        @GetMapping("naturalPerson/findByIdentification/{identification}")
+        NaturalPersonDTO getPersonaPorIdentification(
+                        @PathVariable("identification") String identification,
+                        @RequestHeader(value = "token") String token);
 
-    @PutMapping("naturalPerson/updatePhotoByIdentification/{identification}")
-    void updateImage(@PathVariable("identification") String identification,
-            @RequestHeader(value = "token") String token,
-            @RequestBody Map<String, String> body);
+        @PutMapping("naturalPerson/updatePhotoByIdentification/{identification}")
+        void updateImage(@PathVariable("identification") String identification,
+                        @RequestHeader(value = "token") String token,
+                        @RequestBody Map<String, String> body);
 
-    @GetMapping("naturalPerson/findDetailDTOByIdentification/{identificacion}")
-    NaturalPersonDetailDTO searchNaturalPersonDetailByIdentification(
-            @PathVariable("identificacion") String identificacion,
-            @RequestHeader("token") String token);
+        @GetMapping("naturalPerson/findDetailDTOByIdentification/{identificacion}")
+        NaturalPersonDetailDTO searchNaturalPersonDetailByIdentification(
+                        @PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findByIdentification/{identificacion}")
-    NaturalPersonDTO searchNaturalPersonByIdentification(@PathVariable("identificacion") String identificacion,
-            @RequestHeader("token") String token);
+        @GetMapping("naturalPerson/findByIdentification/{identificacion}")
+        NaturalPersonDTO searchNaturalPersonByIdentification(@PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findByBannerIdBasicDTO/{bannerId}")
-    BannerDataInformationDTO searchNaturalPersonByBannerId(@PathVariable("bannerId") String bannerId,
-            @RequestHeader("token") String token);
+        @GetMapping("naturalPerson/findByBannerIdBasicDTO/{bannerId}")
+        BannerDataInformationDTO searchNaturalPersonByBannerId(@PathVariable("bannerId") String bannerId,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("identificationType/findById/{typeId}")
-    PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
-            @RequestHeader("token") String token);
+        @GetMapping("identificationType/findById/{typeId}")
+        PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
+                        @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
-    AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
-                                                        @RequestHeader("token") String token);
+        @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+        AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
+
+        @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identification}")
+        AcademicDataDTO searchAcademicDataByIdentification(
+                        @PathVariable("identification") String identification,
+                        @RequestHeader("token") String token);
 
 }
