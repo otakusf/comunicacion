@@ -63,4 +63,5 @@ public interface NewPersonCom {
             @PathVariable("identification") String identification,
             @RequestHeader("token") String token
     );
+
 }
