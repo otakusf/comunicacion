@@ -1,14 +1,22 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.as400.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import java.util.List;
 
-@Getter
-@Setter
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class EmployeeDataInformation {
-    ServidorSGP servidorSGP;
+    private ServidorSGP servidorSGP;
+    private PersonaNaturalSGP personaNaturalSGP;
+    private DedicacionSGP dedicacionSGP;
+    private CalidadSGP calidadSGP;
+    private PersonaSGP personaSGP;
+    private String codigoModalidadEmpleo;
+    private String codigoEstadoServidor;
+    private Integer idUnidadSGA;
+    private List<TelefonoPersonaSGP> telefonosPersonaSGP;
 }
