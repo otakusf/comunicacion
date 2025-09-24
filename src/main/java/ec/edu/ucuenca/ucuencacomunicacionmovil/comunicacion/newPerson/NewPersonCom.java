@@ -30,7 +30,7 @@ public interface NewPersonCom {
             @RequestHeader("token") String token);
 
     @GetMapping("employee/findByBannerId/{bannerId}")
-    List<EmployeeDTO> searchEmployeeByBannerId(@PathVariable("identificacion") String identificacion,
+    List<EmployeeDTO> searchEmployeeByBannerId(@PathVariable("bannerId") String bannerId,
             @RequestHeader("token") String token);
 
     @GetMapping("employee/findByIdentification/{identificacion}")
