@@ -29,9 +29,13 @@ public interface NewPersonCom {
     List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
             @RequestHeader("token") String token);
 
+    @GetMapping("employee/findByBannerId/{bannerId}")
+    List<EmployeeDTO> searchEmployeeByBannerId(@PathVariable("identificacion") String identificacion,
+            @RequestHeader("token") String token);
+
     @GetMapping("employee/findByIdentification/{identificacion}")
     List<EmployeeDTO> searchEmployeeByIdentification(@PathVariable("identificacion") String identificacion,
-            @RequestHeader("token") String token);
+                                                     @RequestHeader("token") String token);
 
     @GetMapping("naturalPerson/findById/{personId}")
     NaturalPersonDTO getPersonaPorId(@PathVariable long personId,
