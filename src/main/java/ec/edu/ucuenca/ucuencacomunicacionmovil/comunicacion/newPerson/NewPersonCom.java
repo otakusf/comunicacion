@@ -8,6 +8,7 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.Natura
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonIdentificationDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPersonDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.AcademicDataDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -30,9 +31,13 @@ public interface NewPersonCom {
         List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
                         @RequestHeader("token") String token);
 
-        @GetMapping("employee/findByIdentification/{identificacion}")
-        List<EmployeeDTO> searchEmployeeByIdentification(@PathVariable("identificacion") String identificacion,
-                        @RequestHeader("token") String token);
+    @GetMapping("employee/findByBannerId/{bannerId}")
+    List<EmployeeDTO> searchEmployeeByBannerId(@PathVariable("bannerId") String bannerId,
+            @RequestHeader("token") String token);
+
+    @GetMapping("employee/findByIdentification/{identificacion}")
+    List<EmployeeDTO> searchEmployeeByIdentification(@PathVariable("identificacion") String identificacion,
+                                                     @RequestHeader("token") String token);
 
         @GetMapping("naturalPerson/findById/{personId}")
         NaturalPersonDTO getPersonaPorId(@PathVariable long personId,
@@ -78,5 +83,8 @@ public interface NewPersonCom {
         AcademicDataDto findAcademicDataByIdentification(
                         @PathVariable("identificacion") String identificacion,
                         @RequestHeader("token") String token);
+
+    @GetMapping("legalEntity/findById/{id}")
+    LegalEntityDto findLegalEntityById(@PathVariable("id") Long id, @RequestHeader("token") String token);
 
 }
