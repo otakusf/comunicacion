@@ -10,6 +10,9 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPer
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.AcademicDataDto;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ApiResponse;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -86,5 +89,9 @@ public interface NewPersonCom {
 
     @GetMapping("legalEntity/findById/{id}")
     LegalEntityDto findLegalEntityById(@PathVariable("id") Long id, @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
+    UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
+                                         @RequestHeader("token") String token);
 
 }
