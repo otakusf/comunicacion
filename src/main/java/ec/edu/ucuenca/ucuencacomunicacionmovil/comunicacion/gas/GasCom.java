@@ -3,8 +3,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.gas;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
 @FeignClient(value = "gas", url = "${url.gas}", configuration = FeingConfig.class)
 public interface GasCom {

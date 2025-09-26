@@ -1,6 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonDataUcuencaID;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.AcademicDataDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.NaturalPersonClassDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.PersonResponseDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.StudentDTO;
