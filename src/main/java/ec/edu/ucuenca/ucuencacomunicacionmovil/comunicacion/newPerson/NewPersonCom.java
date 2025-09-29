@@ -3,6 +3,7 @@ package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ApiResponse;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -62,5 +63,9 @@ public interface NewPersonCom {
     @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
     UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
                                          @RequestHeader("token") String token);
+
+    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+    AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
+                                                        @RequestHeader("token") String token);
 
 }
