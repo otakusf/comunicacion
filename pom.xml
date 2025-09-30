@@ -32,42 +32,42 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<VERSION_NUMBER>0.0.1-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
 		<profile>
 			<id>test</id>
 			<properties>
-				<VERSION_NUMBER>0.0.1-BETA</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-BETA</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
 		<profile>
 			<id>maint</id>
 			<properties>
-				<VERSION_NUMBER>0.0.1-MAINT</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-MAINT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
 		<profile>
 			<id>train</id>
 			<properties>
-				<VERSION_NUMBER>0.0.1-TRAIN</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-TRAIN</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
 		<profile>
 			<id>cert</id>
 			<properties>
-				<VERSION_NUMBER>0.0.1-RC</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-RC</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
 		<profile>
 			<id>prod</id>
 			<properties>
-				<VERSION_NUMBER>0.0.1-RELEASE</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-RELEASE</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-RELEASE</VERSION_UTIL>
 			</properties>
 		</profile>
