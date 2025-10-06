@@ -95,8 +95,10 @@ public interface NewPersonCom {
     UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
                                          @RequestHeader("token") String token);
 
-    @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
-    AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
-                                                        @RequestHeader("token") String token);
+    @GetMapping("/student/findByIdentification/{identification}")
+    List<StudentDTO> getStudentByIdentification(
+            @RequestHeader("token") String token,
+            @PathVariable("identification") String identification
+    );
 
 }
