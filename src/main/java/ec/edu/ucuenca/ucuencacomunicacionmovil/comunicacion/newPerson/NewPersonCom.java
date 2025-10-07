@@ -13,6 +13,7 @@ import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.Academi
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ApiResponse;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
