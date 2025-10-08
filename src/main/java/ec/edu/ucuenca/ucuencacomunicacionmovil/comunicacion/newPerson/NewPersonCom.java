@@ -101,4 +101,9 @@ public interface NewPersonCom {
             @PathVariable("identification") String identification
     );
 
+    @GetMapping("/student/findByBannerId/{identification}")
+    List<StudentDTO> getStudentByBannerId(
+            @PathVariable("identification") String identification
+    );
+
 }
