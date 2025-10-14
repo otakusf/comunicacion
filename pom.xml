@@ -32,7 +32,7 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<VERSION_NUMBER>0.0.2-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_NUMBER>0.0.3-SNAPSHOT</VERSION_NUMBER>
 				<VERSION_UTIL>1.0.19-SNAPSHOT</VERSION_UTIL>
 			</properties>
 		</profile>
