@@ -1,5 +1,8 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.Alumni;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.AlumniUcuencaID;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.DegreeDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.AcademicDataDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.BannerDataInformationDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.EmployeeDTO;
@@ -93,5 +96,14 @@ public interface NewPersonCom {
     @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
     UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
                                          @RequestHeader("token") String token);
+
+    @GetMapping("alumni/identification/${identification}")
+    Alumni getAlumni(@PathVariable("identification") String identification);
+
+    @GetMapping("degree/identification/${identification}")
+    List<DegreeDTO> getDegrees (@PathVariable("identification") String identification);
+
+    @GetMapping("dinarpTitle/{identification}")
+    List<AlumniUcuencaID> getDinarpDegrees(@PathVariable("identification") String identification);
 
 }
