@@ -49,14 +49,6 @@ public interface PersonCom {
     public ApiRes findEmployeeServerbyId(@PathVariable("idEmpleado") Long idEmployee,
                                          @RequestHeader(value = "token")String token);
 
-    @GetMapping("alumni/identification/${identification}")
-    Alumni getAlumni(@PathVariable("identification") String identification);
-
-    @GetMapping("degree/identification/${identification}")
-    List<DegreeDTO> getDegrees (@PathVariable("identification") String identification);
-
-    @GetMapping("dinarpTitle/{identification}")
-    List<AlumniUcuencaID> getDinarpDegrees(@PathVariable("identification") String identification);
 }
 
 
