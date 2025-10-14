@@ -11,11 +11,14 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class AlumniDegreeDTO {
-    private Long alumniId;
-    private Long academicDegreeId;
+public class DegreeDTO {
+    private Long degreeId;
+    private Long degreeTypeId;
     private String institution;
+    private String name;
+    private String recordNumber;
+    private String career;
+    private String faculty;
     private Integer graduationYear;
-    private String title;
-    private Long educationLevelId;
+    private Long naturalPersonId;
 }
