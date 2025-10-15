@@ -1,5 +1,8 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.persona;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.Alumni;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.AlumniUcuencaID;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.DegreeDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -45,6 +48,7 @@ public interface PersonCom {
     @GetMapping("empleadoDatosServidor/buscarPorIdEmpleado/{idEmpleado}")
     public ApiRes findEmployeeServerbyId(@PathVariable("idEmpleado") Long idEmployee,
                                          @RequestHeader(value = "token")String token);
+
 }
 
 

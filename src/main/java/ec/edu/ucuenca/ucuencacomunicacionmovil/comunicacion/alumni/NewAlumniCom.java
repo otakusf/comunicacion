@@ -1,7 +1,7 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni;
 
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.Alumni;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.AlumniDegreeDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.DegreeDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.AlumniUcuencaID;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.config.FeignConfig;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -21,6 +21,6 @@ public interface NewAlumniCom {
             @PathVariable("identification") String identification);
 
     @GetMapping("/v2/alumni/identification/{identification}/degrees")
-    List<AlumniDegreeDTO> getAlumniDegrees(
+    List<DegreeDTO> getAlumniDegrees(
             @PathVariable("identification") String identification);
 }

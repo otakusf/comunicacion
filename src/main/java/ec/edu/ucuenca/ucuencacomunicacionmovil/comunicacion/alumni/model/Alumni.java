@@ -9,9 +9,8 @@ import lombok.Setter;
 @Builder
 public class Alumni {
     private Long alumniId;
-    private Long personId;
-    private Long typeId;
-    private String imgUrl;
+    private Long naturalPersonId;
+    private Long type;
     private boolean agreeEmail;
-    private boolean isRecovered;
+    private boolean acceptedTerms;
 }
