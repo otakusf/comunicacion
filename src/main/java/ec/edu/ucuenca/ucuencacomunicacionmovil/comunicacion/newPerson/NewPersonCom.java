@@ -1,9 +1,18 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ApiResponse;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.Alumni;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.AlumniUcuencaID;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.alumni.model.DegreeDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.AcademicDataDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.BannerDataInformationDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.EmployeeDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.NaturalPersonDetailDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.PersonIdentificationDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.RolPersonDTO;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.StudentDTO;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
-import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.person.model.AcademicDataDto;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +32,15 @@ public interface NewPersonCom {
 
         @GetMapping("student/findByIdentification/{identificacion}")
         List<StudentDTO> searchStudentByIdentification(@PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
+
+        @GetMapping("student/findByInstitutionalEmail/{institutionalEmail}")
+        List<StudentDTO> searchStudentByInstitutionalEmail(
+                        @PathVariable("institutionalEmail") String institutionalEmail,
+                        @RequestHeader("token") String token);
+
+        @GetMapping("employee/findByBannerId/{bannerId}")
+        List<EmployeeDTO> searchEmployeeByBannerId(@PathVariable("bannerId") String bannerId,
                         @RequestHeader("token") String token);
 
         @GetMapping("employee/findByIdentification/{identificacion}")
@@ -73,6 +91,18 @@ public interface NewPersonCom {
                         @PathVariable("identification") String identification,
                         @RequestHeader("token") String token);
 
+        @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
+        AcademicDataDto findAcademicDataByIdentification(
+                        @PathVariable("identificacion") String identificacion,
+                        @RequestHeader("token") String token);
+
+        @GetMapping("legalEntity/findById/{id}")
+        LegalEntityDto findLegalEntityById(@PathVariable("id") Long id, @RequestHeader("token") String token);
+
+        @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
+        UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
+                        @RequestHeader("token") String token);
+
         @GetMapping("naturalPerson/findByIdentificationsBasicDTO")
         List<NaturalPersonBasicDTO> findByIdentificationsBasicDTO(
                         @RequestHeader("token") String token,
@@ -82,4 +112,22 @@ public interface NewPersonCom {
         List<NaturalPersonDTO> findByIds(
                         @RequestHeader("token") String token,
                         @RequestBody List<Long> body);
+
+        @GetMapping("/student/findByIdentification/{identification}")
+        List<StudentDTO> getStudentByIdentification(
+                        @RequestHeader("token") String token,
+                        @PathVariable("identification") String identification);
+
+        @GetMapping("/student/findByBannerId/{identification}")
+        List<StudentDTO> getStudentByBannerId(
+                        @PathVariable("identification") String identification, @RequestHeader("token") String token);
+
+        @GetMapping("alumni/identification/${identification}")
+        Alumni getAlumni(@PathVariable("identification") String identification);
+
+        @GetMapping("degree/identification/${identification}")
+        List<DegreeDTO> getDegrees(@PathVariable("identification") String identification);
+
+        @GetMapping("dinarpTitle/{identification}")
+        List<AlumniUcuencaID> getDinarpDegrees(@PathVariable("identification") String identification);
 }
