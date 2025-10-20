@@ -1,5 +1,8 @@
 package ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson;
 
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.ApiResponse;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.apiGmail.ApiRes;
+import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.comunicacion.newPerson.dto.*;
 import ec.edu.ucuenca.ucuencacomunicacionmovil.configuration.FeingConfig;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -57,6 +60,10 @@ public interface NewPersonCom {
         PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
                         @RequestHeader("token") String token);
 
+        @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
+        UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
+                        @RequestHeader("token") String token);
+
         @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
         AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
                         @RequestHeader("token") String token);
@@ -66,4 +73,13 @@ public interface NewPersonCom {
                         @PathVariable("identification") String identification,
                         @RequestHeader("token") String token);
 
+        @GetMapping("naturalPerson/findByIdentificationsBasicDTO")
+        List<NaturalPersonBasicDTO> findByIdentificationsBasicDTO(
+                        @RequestHeader("token") String token,
+                        @RequestBody List<String> body);
+
+        @GetMapping("naturalPerson/findByIds")
+        List<NaturalPersonDTO> findByIds(
+                        @RequestHeader("token") String token,
+                        @RequestBody List<Long> body);
 }
