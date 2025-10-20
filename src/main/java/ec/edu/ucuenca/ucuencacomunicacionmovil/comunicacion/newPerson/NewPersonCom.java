@@ -78,9 +78,9 @@ public interface NewPersonCom {
         PersonIdentificationDTO searchIdentificationTypeById(@PathVariable("typeId") Long identificationTypeId,
                         @RequestHeader("token") String token);
 
-        @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
-        UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
-                        @RequestHeader("token") String token);
+        // @GetMapping("naturalPerson/findByEmailAcademicDataDTO/{email}")
+        // UniversityMemberDTO getPersonByEmail(@PathVariable("email") String email,
+        // @RequestHeader("token") String token);
 
         @GetMapping("naturalPerson/findByIdentificationAcademicDataDTO/{identificacion}")
         AcademicDataDTO findByIdentificationAcademicDataDTO(@PathVariable("identificacion") String identificacion,
