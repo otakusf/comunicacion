@@ -25,7 +25,20 @@ public class BannerTokenConfig {
 
     @Bean
     RequestInterceptor bannerTokenInterceptor() {
+
         return requestTemplate -> {
+            // Find existing Authorization header (case-insensitive)
+            var existingHeader = requestTemplate.headers().entrySet().stream()
+                    .filter(e -> e.getKey().equalsIgnoreCase("Authorization"))
+                    .findFirst();
+
+            boolean hasValidAuthHeader = existingHeader
+                    .map(e -> e.getValue() != null && e.getValue().stream()
+                            .anyMatch(v -> v != null && !v.isBlank()))
+                    .orElse(false);
+
+            if (hasValidAuthHeader)
+                return;
             String token = getToken();
             requestTemplate.header("Authorization", token);
         };
@@ -40,7 +53,7 @@ public class BannerTokenConfig {
         if (token == null || isTokenExpired()) {
             refreshToken();
         }
-        return "Bearer "+token;
+        return "Bearer " + token;
     }
 
     private boolean isTokenExpired() {
@@ -48,7 +61,7 @@ public class BannerTokenConfig {
             return true;
         }
         try {
-            //validate token expired
+            // validate token expired
             Claims claims = Jwts.parser()
                     .parseClaimsJws(token.replace("Bearer ", ""))
                     .getBody();
@@ -59,6 +72,7 @@ public class BannerTokenConfig {
             return true;
         }
     }
+
     private void refreshToken() {
         String newToken = fetchTokenFromAuthService();
         this.token = newToken;
