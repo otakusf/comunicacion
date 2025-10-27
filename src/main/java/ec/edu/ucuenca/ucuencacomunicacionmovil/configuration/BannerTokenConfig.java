@@ -37,8 +37,10 @@ public class BannerTokenConfig {
                             .anyMatch(v -> v != null && !v.isBlank()))
                     .orElse(false);
 
-            if (hasValidAuthHeader)
+            if (hasValidAuthHeader){
+								System.out.println("Header already set");
                 return;
+						}
             String token = getToken();
             requestTemplate.header("Authorization", token);
         };
@@ -79,6 +81,6 @@ public class BannerTokenConfig {
     }
 
     private String fetchTokenFromAuthService() {
-        return this.bannerCom.getToken("Bearer " + this.apiKey);
+        return this.bannerCom.getToken("Authorization " + this.apiKey);
     }
 }
