@@ -10,17 +10,17 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
-@FeignClient(value = "newAlumni", url = "${msNewAlumniUrl}", configuration = FeignConfig.class)
+@FeignClient(value = "newAlumni", url = "${msNewPerson}", configuration = FeignConfig.class)
 public interface NewAlumniCom {
-    @GetMapping("/v2/alumni/identification/{identification}")
+    @GetMapping("alumni/identification/{identification}")
     Alumni getAlumni(
             @PathVariable("identification") String identification);
 
-    @GetMapping("/v2/alumni/newDinarp/{identification}")
+    @GetMapping("dinarpTitle/{identification}")
     List<AlumniUcuencaID> getAlumniData(
             @PathVariable("identification") String identification);
 
-    @GetMapping("/v2/alumni/identification/{identification}/degrees")
+    @GetMapping("degree/identification/{identification}")
     List<DegreeDTO> getAlumniDegrees(
             @PathVariable("identification") String identification);
 }
